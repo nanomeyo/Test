@@ -1,0 +1,34 @@
+package chapter4;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import tool.Page; // 自分で作ったPageクラスをインポート
+
+@WebServlet(urlPatterns={"/chapter4/hello4"})
+public class Hello4 extends HttpServlet {
+
+    public void doGet (
+        HttpServletRequest request, HttpServletResponse response
+    ) throws ServletException, IOException {
+
+        response.setContentType("text/html; charset=UTF-8");
+        PrintWriter out=response.getWriter();
+
+        // Pageクラスのメソッドを呼び出し
+        Page.header(out);
+
+        out.println("<p>Hello!</p>");
+        out.println("<p>こんにちは！</p>");
+        out.println("<p>" + new java.util.Date() + "</p>");
+
+        // 最後にフッターを呼び出し
+        Page.footer(out);
+    }
+
+}
